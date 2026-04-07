@@ -1,58 +1,73 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎓 Hệ thống Quản lý Khóa học (Course Management System)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Dự án quản lý khóa học được xây dựng bằng **Laravel** và **Bootstrap 5**. Hệ thống cho phép quản lý toàn diện các khóa học, bài giảng video, hồ sơ học viên và lượt đăng ký học với các tính năng nâng cao như Eager Loading, Soft Deletes, Local Scopes và xác thực qua Form Request.
 
-## About Laravel
+## ✨ Tính năng nổi bật
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **🏠 Bảng điều khiển (Dashboard)**: Thống kê tổng quan số lượng khóa học, học viên và tổng lượt đăng ký (Sử dụng widget).
+- **📚 Quản lý Khóa học (Courses)**:
+  - Thêm/Sửa/Xóa (hỗ trợ Soft Deletes - khôi phục khóa học từ thùng rác).
+  - Upload ảnh đại diện cho khóa học (lưu trong thư mục `storage` nội bộ).
+  - Tìm kiếm khóa học theo từ khoá, lọc theo trạng thái (Draft/Published) và khoảng giá (Price Range).
+  - Phân trang, tự động sắp xếp và tự động tạo `slug` thân thiện từ tên khóa học.
+- **🎥 Quản lý Bài học (Lessons)**:
+  - Tích hợp bài học đính kèm vào khóa học (Quan hệ 1 - Nhiều).
+  - Hỗ trợ nhập link Youtube (hàm `video_url`) và **Preview Demo Video** trực tiếp bằng khung Modal Popup.
+- **👨‍🎓 Đăng ký học viên (Enrollments)**:
+  - Tổ chức thông tin người học (Tên, Email).
+  - Ghi nhận lịch sử ghi danh và đăng ký trên nhiều khóa học (Quan hệ Nhiều - Nhiều).
+  - Hiển thị danh sách học viên theo từng khóa trực quan thông qua công cụ thu thập Dropdown Accordion.
+- **⚙️ Tối ưu mã nguồn chuẩn Laravel**:
+  - Tối ưu hóa truy vấn CSDL bằng **Eager Loading (`with`)** triệt để giúp giải quyết lỗi nghẽn cổ chai **N+1 Query**.
+  - Áp dụng các **Local Scopes** như `scopePublished`, `scopePriceBetween` ngay trên class Model để tái sử dụng mã.
+  - Tách bạch cấu trúc Logic bằng cách kiểm tra hệ thống điều kiện đầu vào (Validation) thông qua **Form Requests**.
+  
+## 🛠 Công nghệ sử dụng
+- **Backend Framework:** Laravel (PHP)
+- **Frontend / Giao diện:** Vanilla Blade Templating, Bootstrap 5, Bootstrap Icons
+- **Cơ sở dữ liệu:** MySQL
+- **Thiết kế System:** Mockup giao diện và sơ đồ ERD đi kèm đầy đủ bằng phân tích tiếng Việt (nằm trong thư mục `draw.io/`)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🚀 Hướng dẫn cài đặt
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. **Clone repository về máy tính:**
+   ```bash
+   git clone https://github.com/Olus2004/Final_Lab3.git
+   cd Final_Lab3
+   ```
 
-## Learning Laravel
+2. **Cài đặt các gói thư viện (Dependencies):**
+   ```bash
+   composer install
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+3. **Cấu hình môi trường Web:**
+   - Copy file cấu hình mẫu thành một file chính thức:
+     ```bash
+     cp .env.example .env
+     ```
+   - Tạo khóa Application Key:
+     ```bash
+     php artisan key:generate
+     ```
+   - Mở file `.env` để khai báo các thông số máy chủ Cơ sở dữ liệu (MySQL Database connection).
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+4. **Khai báo bảng và khởi tạo thông số (Migrate & Seed):**
+   ```bash
+   php artisan migrate --seed
+   ```
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+5. **Link thư mục Storage (Quan trọng để hiển thị ảnh Khóa học):**
+   ```bash
+   php artisan storage:link
+   ```
 
-## Agentic Development
+6. **Chạy máy chủ phát triển:**
+   ```bash
+   php artisan serve
+   ```
+   Sau đó bạn có thể mở đường link hiển thị ra trên command line (ví dụ `http://localhost:8000`) bằng trình duyệt.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 📝 Sơ đồ Thiết kế (Mockups & ERD)
+Chi tiết các bản vẽ wireframe định tuyến giao diện do người thiết kế đề xuất có thể xem và tải bản phân tích từ `/draw.io/`.
+Toàn bộ các bản mockup bao hàm Dashboard, Giao diện Thêm, Danh sách và cả cấu trúc CSDL đều đã được phân tích bằng **Tiếng Việt**.
